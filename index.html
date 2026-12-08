@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight Drive with Cat — 3D Web Edition</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- 좌측 상단: 타이틀 & 모드 & 앨범/업적/코인 -->
+  <div class="hud-top-left">
+    <div class="glass-card title-card">
+      <div class="title-row">Midnight Drive <span class="subtitle">with Cat</span></div>
+      <div id="mode-badge" class="mode-badge auto">AUTO CRUISE · 1인칭 콕핏</div>
+    </div>
+    <div class="action-row">
+      <button id="btn-album" class="glass-btn gold-text">풍경 앨범 (0/9)</button>
+      <button id="btn-ach" class="glass-btn sky-text">업적 (0/5)</button>
+      <div id="coin-badge" class="glass-card coin-badge">0 코인</div>
+    </div>
+  </div>
+
+  <!-- 우측 상단: BGM / SKY / ENV 선택 -->
+  <div class="glass-card hud-top-right">
+    <div class="selector-row">
+      <span class="row-label">BGM</span>
+      <button class="pill-btn active" data-bgm="lofi_night">Night</button>
+      <button class="pill-btn" data-bgm="city_pop">CityPop</button>
+      <button class="pill-btn" data-bgm="rainy_jazz">Jazz</button>
+    </div>
+    <div class="selector-row">
+      <span class="row-label">SKY</span>
+      <button class="pill-btn active" data-sky="midnight">Midnight</button>
+      <button class="pill-btn" data-sky="sunset">Sunset</button>
+      <button class="pill-btn" data-sky="dawn">Dawn</button>
+    </div>
+    <div class="selector-row">
+      <span class="row-label">ENV</span>
+      <button class="pill-btn active" data-env="forest">Forest</button>
+      <button class="pill-btn" data-env="beach">Beach</button>
+      <button class="pill-btn" data-env="cherry">Blossom</button>
+    </div>
+  </div>
+
+  <!-- 상단 중앙: 고양이 갓길 구경 이벤트 -->
+  <div id="cat-event-card" class="glass-card cat-event-card hidden">
+    <div id="cat-event-text" class="cat-event-text">나 할 말이 있다냥!</div>
+    <button id="cat-event-btn" class="pill-btn active">확인</button>
+  </div>
+
+  <!-- 고양이 말풍선 -->
+  <div id="speech-bubble" class="glass-card speech-bubble hidden">
+    <span id="speech-text"></span>
+  </div>
+
+  <!-- 좌측 하단: 조작 가이드 -->
+  <div class="glass-card hud-bottom-left">
+    [TAB] 모드 전환 &nbsp;|&nbsp; [W/S] 가속·감속 &nbsp;|&nbsp; [Shift] 200km/h 부스트 &nbsp;|&nbsp; [A/D] 조향 &nbsp;|&nbsp; [우클릭 드래그] 시점 &nbsp;|&nbsp; 고양이 클릭 대화
+  </div>
+
+  <!-- 우측 하단: 속도계 & 라디오 -->
+  <div class="glass-card hud-bottom-right">
+    <div id="speed-text" class="speed-text">80 <span class="unit">km/h</span></div>
+    <div id="radio-text" class="radio-text">98.7 FM · CRUISE</div>
+  </div>
+
+  <!-- 업적 달성 토스트 -->
+  <div id="toast-card" class="glass-card toast-card hidden"></div>
+
+  <!-- 3x3 풍경 앨범 팝업 -->
+  <div id="album-panel" class="glass-card modal-panel hidden">
+    <div class="modal-header">
+      <span id="album-title">고양이의 풍경 앨범 (0/9)</span>
+      <button id="close-album" class="pill-btn">닫기</button>
+    </div>
+    <div id="album-grid" class="album-grid"></div>
+  </div>
+
+  <!-- 사진 크게 보기 팝업 -->
+  <div id="photo-viewer" class="glass-card modal-panel viewer-panel hidden">
+    <img id="viewer-img" alt="기념 사진" />
+    <div class="modal-footer">
+      <span id="viewer-caption"></span>
+      <button id="close-viewer" class="pill-btn active">닫기</button>
+    </div>
+  </div>
+
+  <!-- 업적 팝업 -->
+  <div id="ach-panel" class="glass-card modal-panel hidden">
+    <div class="modal-header">
+      <span>도전 과제 & 보상</span>
+      <button id="close-ach" class="pill-btn">닫기</button>
+    </div>
+    <div id="ach-list" class="ach-list"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
